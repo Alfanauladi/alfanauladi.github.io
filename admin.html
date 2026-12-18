@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Editor — Resume</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>body { font-family: 'Inter', sans-serif; }</style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen">
+
+  <header class="sticky top-0 z-30 bg-white border-b border-slate-200">
+    <div class="max-w-4xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+      <div>
+        <h1 class="font-bold text-slate-900">Panel Admin Resume</h1>
+        <p class="text-xs text-slate-500">Edit data & upload foto, lalu klik <strong>Post ke Website</strong></p>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="./index.html" target="_blank" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 hover:bg-slate-50">Lihat Website</a>
+        <button type="button" id="btnPostTop" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-teal-700 hover:bg-teal-800 text-white cursor-pointer">Post ke Website</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 py-6 space-y-6">
+
+    <!-- Status Alert -->
+    <div id="statusBox" class="hidden rounded-xl border px-4 py-3 text-sm font-medium"></div>
+
+    <!-- Pengaturan Publikasi GitHub -->
+    <section class="rounded-2xl bg-white border border-slate-200 p-5 space-y-3 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="font-bold text-slate-900">Koneksi Publikasi GitHub</h2>
+        <button type="button" id="btnDownload" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 hover:bg-slate-50 cursor-pointer">Unduh data.json (Manual)</button>
+      </div>
+      <p class="text-xs text-slate-500">Isi <strong>GitHub Fine-grained Token</strong> Anda (hanya izin <code>Contents: Read and write</code> untuk repo ini) agar tombol <strong>Post ke Website</strong> otomatis memperbarui tampilan publik. Token hanya dipakai di browser Anda.</p>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Username GitHub</label>
+          <input id="ghOwner" type="text" value="Alfanauladi" class="w-full rounded-lg border border-slate-300 px-3 py-2" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Repository</label>
+          <input id="ghRepo" type="text" value="alfanauladi.github.io" class="w-full rounded-lg border border-slate-300 px-3 py-2" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">GitHub Token (Rahasia)</label>
+          <input id="ghToken" type="password" placeholder="github_pat_..." class="w-full rounded-lg border border-slate-300 px-3 py-2" />
+        </div>
+      </div>
+      <label class="inline-flex items-center gap-2 text-xs text-slate-600 cursor-pointer">
+        <input id="rememberToken" type="checkbox" class="rounded" />
+        Simpan token hanya di browser perangkat ini
+      </label>
+    </section>
+
+    <!-- Upload Foto & Profil -->
+    <section class="rounded-2xl bg-white border border-slate-200 p-5 space-y-4 shadow-sm">
+      <h2 class="font-bold text-slate-900">1. Foto & Profil Diri</h2>
+      <div class="flex flex-col sm:flex-row items-center gap-4">
+        <div id="photoPreview" class="w-24 h-24 rounded-2xl bg-slate-100 border border-slate-200 flex items-center justify-center overflow-hidden text-xs text-slate-400 shrink-0">Belum ada foto</div>
+        <div class="space-y-2">
+          <label class="inline-block px-4 py-2 rounded-lg text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 cursor-pointer">
+            Upload Foto Profil
+            <input id="photoInput" type="file" accept="image/*" class="hidden" />
+          </label>
+          <button type="button" id="btnRemovePhoto" class="ml-2 px-3 py-2 rounded-lg text-xs font-semibold text-rose-600 border border-rose-200 hover:bg-rose-50 cursor-pointer">Hapus Foto</button>
+          <p class="text-xs text-slate-500">Foto otomatis diperkecil agar website tetap ringan & cepat dibuka.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+        <div><label class="block text-xs font-semibold text-slate-600 mb-1">Nama Lengkap</label><input data-p="name" class="w-full rounded-lg border border-slate-300 px-3 py-2" /></div>
+        <div><label class="block text-xs font-semibold text-slate-600 mb-1">Jabatan / Profesi</label><input data-p="role" class="w-full rounded-lg border border-slate-300 px-3 py-2" /></div>
+        <div><label class="block text-xs font-semibold text-slate-600 mb-1">Lokasi</label><input data-p="location" class="w-full rounded-lg border border-slate-300 px-3 py-2" /></div>
+        <div><label class="block text-xs font-semibold text-slate-600 mb-1">Status Ketersediaan</label><input data-p="availability" placeholder="Kosongkan untuk sembunyikan" class="w-full rounded-lg border border-slate-300 px-3 py-2" /></div>
+        <div><label class="block text-xs font-semibold text-slate-600 mb-1">Email</label><input data-p="email" type="email" class="w-full rounded-lg border border-slate-300 px-3 py-2" /></div>
+        <div><label class="block text-xs font-semibold text-slate-600 mb-1">Telepon / WhatsApp</label><input data-p="phone" class="w-full rounded-lg border border-slate-300 px-3 py-2" /></div>
+        <div><label class="block text-xs font-semibold text-slate-600 mb-1">LinkedIn URL</label><input data-p="linkedin" placeholder="https://linkedin.com/in/..." class="w-full rounded-lg border border-slate-300 px-3 py-2" /></div>
+        <div><label class="block text-xs font-semibold text-slate-600 mb-1">GitHub URL</label><input data-p="github" placeholder="https://github.com/..." class="w-full rounded-lg border border-slate-300 px-3 py-2" /></div>
+        <div class="sm:col-span-2"><label class="block text-xs font-semibold text-slate-600 mb-1">Website / Portofolio Lain</label><input data-p="website" placeholder="https://..." class="w-full rounded-lg border border-slate-300 px-3 py-2" /></div>
+        <div class="sm:col-span-2"><label class="block text-xs font-semibold text-slate-600 mb-1">Ringkasan Diri</label><textarea data-p="summary" rows="3" class="w-full rounded-lg border border-slate-300 px-3 py-2"></textarea></div>
+      </div>
+    </section>
+
+    <!-- Pengalaman -->
+    <section class="rounded-2xl bg-white border border-slate-200 p-5 space-y-3 shadow-sm">
+      <div class="flex items-center justify-between">
+        <h2 class="font-bold text-slate-900">2. Pengalaman Kerja</h2>
+        <button type="button" id="addExp" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-teal-50 text-teal-800 border border-teal-200 cursor-pointer">+ Tambah</button>
+      </div>
+      <div id="expEditor" class="space-y-3"></div>
+    </section>
+
+    <!-- Pendidikan -->
+    <section class="rounded-2xl bg-white border border-slate-200 p-5 space-y-3 shadow-sm">
+      <div class="flex items-center justify-between">
+        <h2 class="font-bold text-slate-900">3. Pendidikan</h2>
+        <button type="button" id="addEdu" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-teal-50 text-teal-800 border border-teal-200 cursor-pointer">+ Tambah</button>
+      </div>
+      <div id="eduEditor" class="space-y-3"></div>
+    </section>
+
+    <!-- Keahlian -->
+    <section class="rounded-2xl bg-white border border-slate-200 p-5 space-y-3 shadow-sm">
+      <h2 class="font-bold text-slate-900">4. Keahlian (pisahkan dengan koma)</h2>
+      <textarea id="skillsInput" rows="2" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" placeholder="Contoh: Excel, Analisis Data, Komunikasi, Manajemen Proyek"></textarea>
+    </section>
+
+    <!-- Proyek -->
+    <section class="rounded-2xl bg-white border border-slate-200 p-5 space-y-3 shadow-sm">
+      <div class="flex items-center justify-between">
+        <h2 class="font-bold text-slate-900">5. Proyek Pilihan</h2>
+        <button type="button" id="addProj" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-teal-50 text-teal-800 border border-teal-200 cursor-pointer">+ Tambah</button>
+      </div>
+      <div id="projEditor" class="space-y-3"></div>
+    </section>
+
+    <div class="flex justify-end pb-10">
+      <button type="button" id="btnPostBottom" class="px-6 py-3 rounded-xl text-sm font-bold bg-teal-700 hover:bg-teal-800 text-white shadow cursor-pointer">Post ke Website Sekarang</button>
+    </div>
+  </main>
+
+  <script>
+    const TOKEN_KEY = 'resume_gh_token';
+    let data = {
+      profile: { name: '', role: '', location: '', email: '', phone: '', availability: '', linkedin: '', github: '', website: '', summary: '', photo: '' },
+      experience: [], education: [], skills: [], projects: []
+    };
+
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+    function setStatus(msg, ok = true) {
+      const box = document.getElementById('statusBox');
+      box.textContent = msg;
+      box.className = 'rounded-xl border px-4 py-3 text-sm font-medium ' + (ok
+        ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
+        : 'bg-rose-50 border-rose-200 text-rose-800');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function render() {
+      document.querySelectorAll('[data-p]').forEach(el => {
+        el.value = data.profile[el.dataset.p] || '';
+      });
+      const prev = document.getElementById('photoPreview');
+      if (data.profile.photo) {
+        prev.innerHTML = `<img src="\${esc(data.profile.photo)}" class="w-full h-full object-cover" />`;
+      } else {
+        prev.textContent = 'Belum ada foto';
+      }
+      document.getElementById('skillsInput').value = (data.skills || []).join(', ');
+
+      document.getElementById('expEditor').innerHTML = (data.experience || []).map((x, i) => `
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-sm">
+          <div class="flex justify-between"><span class="text-xs font-bold text-slate-500">Pengalaman #\${i+1}</span><button type="button" data-del-exp="\${i}" class="text-xs text-rose-600 font-semibold cursor-pointer">Hapus</button></div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <input data-exp="${i}" data-f="role" value="${esc(x.role)}" placeholder="Jabatan" class="rounded-lg border border-slate-300 px-2.5 py-1.5" />
+            <input data-exp="${i}" data-f="company" value="${esc(x.company)}" placeholder="Perusahaan" class="rounded-lg border border-slate-300 px-2.5 py-1.5" />
+            <input data-exp="${i}" data-f="period" value="${esc(x.period)}" placeholder="Periode" class="rounded-lg border border-slate-300 px-2.5 py-1.5" />
+          </div>
+          <textarea data-exp="\${i}" data-f="description" rows="2" placeholder="Deskripsi & pencapaian" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5">\${esc(x.description)}</textarea>
+        </div>
+      `).join('');
+
+      document.getElementById('eduEditor').innerHTML = (data.education || []).map((x, i) => `
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-sm">
+          <div class="flex justify-between"><span class="text-xs font-bold text-slate-500">Pendidikan #\${i+1}</span><button type="button" data-del-edu="\${i}" class="text-xs text-rose-600 font-semibold cursor-pointer">Hapus</button></div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <input data-edu="${i}" data-f="degree" value="${esc(x.degree)}" placeholder="Jenjang & Jurusan" class="rounded-lg border border-slate-300 px-2.5 py-1.5" />
+            <input data-edu="${i}" data-f="institution" value="${esc(x.institution)}" placeholder="Universitas / Sekolah" class="rounded-lg border border-slate-300 px-2.5 py-1.5" />
+            <input data-edu="${i}" data-f="period" value="${esc(x.period)}" placeholder="Tahun" class="rounded-lg border border-slate-300 px-2.5 py-1.5" />
+          </div>
+          <input data-edu="${i}" data-f="note" value="${esc(x.note)}" placeholder="IPK / catatan (opsional)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5" />
+        </div>
+      `).join('');
+
+      document.getElementById('projEditor').innerHTML = (data.projects || []).map((x, i) => `
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-sm">
+          <div class="flex justify-between"><span class="text-xs font-bold text-slate-500">Proyek #\${i+1}</span><button type="button" data-del-proj="\${i}" class="text-xs text-rose-600 font-semibold cursor-pointer">Hapus</button></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input data-proj="${i}" data-f="title" value="${esc(x.title)}" placeholder="Judul Proyek" class="rounded-lg border border-slate-300 px-2.5 py-1.5" />
+            <input data-proj
