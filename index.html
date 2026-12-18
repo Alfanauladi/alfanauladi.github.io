@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nama Lengkap Anda — Resume Profesional</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'] } } }
+    };
+  </script>
+  <style>
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; color: #0f172a !important; }
+      .print-card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 antialiased">
+
+  <!-- Navigasi -->
+  <header class="no-print sticky top-0 z-40 border-b border-slate-200 dark:border-slate-800 bg-white/85 dark:bg-slate-950/85 backdrop-blur">
+    <div class="max-w-4xl mx-auto px-5 h-16 flex items-center justify-between gap-4">
+      <a href="#profil" class="font-bold text-slate-900 dark:text-white tracking-tight truncate">Nama Lengkap Anda</a>
+      <nav class="hidden sm:flex items-center gap-5 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="#pengalaman" class="hover:text-teal-700 dark:hover:text-teal-400">Pengalaman</a>
+        <a href="#pendidikan" class="hover:text-teal-700 dark:hover:text-teal-400">Pendidikan</a>
+        <a href="#keahlian" class="hover:text-teal-700 dark:hover:text-teal-400">Keahlian</a>
+        <a href="#proyek" class="hover:text-teal-700 dark:hover:text-teal-400">Proyek</a>
+        <a href="#kontak" class="hover:text-teal-700 dark:hover:text-teal-400">Kontak</a>
+      </nav>
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" onclick="window.print()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-teal-700 hover:bg-teal-800 text-white cursor-pointer">Simpan PDF</button>
+        <button type="button" id="themeBtn" class="px-2.5 py-1.5 rounded-lg text-xs font-medium border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">Gelap</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-5 py-10 space-y-12">
+
+    <!-- Profil / Hero -->
+    <section id="profil" class="print-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-10 shadow-sm">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-teal-50 dark:bg-teal-950/60 text-teal-800 dark:text-teal-300 border border-teal-200 dark:border-teal-800 mb-4">
+        <span class="w-2 h-2 rounded-full bg-teal-600"></span>
+        Terbuka untuk Peluang Baru
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">Nama Lengkap Anda</h1>
+      <p class="mt-1.5 text-lg font-medium text-teal-700 dark:text-teal-400">Jabatan / Spesialisasi Profesional</p>
+
+      <div class="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-600 dark:text-slate-300">
+        <span>Kota, Provinsi, Indonesia</span>
+        <a href="mailto:email@domainanda.com" class="hover:text-teal-700 dark:hover:text-teal-400">email@domainanda.com</a>
+        <span>+62 8XX-XXXX-XXXX</span>
+      </div>
+
+      <p class="mt-5 text-slate-600 dark:text-slate-300 leading-relaxed">
+        Ringkasan singkat mengenai latar belakang profesional, bidang keahlian utama, dan pencapaian paling relevan Anda dalam 2–3 kalimat yang jelas dan padat.
+      </p>
+
+      <div class="mt-7 pt-6 border-t border-slate-100 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-4">
+          <div class="text-2xl font-extrabold text-slate-900 dark:text-white">X+ Tahun</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Pengalaman Kerja</div>
+        </div>
+        <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-4">
+          <div class="text-2xl font-extrabold text-slate-900 dark:text-white">X+ Proyek</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Proyek Selesai</div>
+        </div>
+        <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-4">
+          <div class="text-2xl font-extrabold text-slate-900 dark:text-white">X Sertifikasi</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Lisensi & Pelatihan</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pengalaman Kerja -->
+    <section id="pengalaman" class="scroll-mt-20 space-y-4">
+      <h2 class="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">Pengalaman Kerja</h2>
+
+      <article class="print-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white">Jabatan Terakhir / Saat Ini</h3>
+            <p class="text-sm font-medium text-teal-700 dark:text-teal-400">Nama Perusahaan • Kota, Indonesia</p>
+          </div>
+          <span class="self-start text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Bulan Tahun – Sekarang</span>
+        </div>
+        <ul class="mt-4 list-disc pl-5 space-y-1.5 text-sm text-slate-600 dark:text-slate-300">
+          <li>Tuliskan pencapaian utama Anda beserta hasil terukur.</li>
+          <li>Jelaskan tanggung jawab inti atau koordinasi tim yang Anda lakukan.</li>
+        </ul>
+      </article>
+
+      <article class="print-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white">Jabatan Sebelumnya</h3>
+            <p class="text-sm font-medium text-teal-700 dark:text-teal-400">Nama Perusahaan Sebelumnya • Kota, Indonesia</p>
+          </div>
+          <span class="self-start text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Bulan Tahun – Bulan Tahun</span>
+        </div>
+        <ul class="mt-4 list-disc pl-5 space-y-1.5 text-sm text-slate-600 dark:text-slate-300">
+          <li>Rangkum kontribusi penting atau solusi yang berhasil Anda bangun.</li>
+          <li>Sebutkan alat, metode, atau skala pekerjaan yang relevan.</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- Pendidikan & Sertifikasi -->
+    <section id="pendidikan" class="scroll-mt-20 grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="space-y-4">
+        <h2 class="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">Pendidikan</h2>
+        <div class="print-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm">
+          <h3 class="font-bold text-slate-900 dark:text-white">Jenjang & Program Studi</h3>
+          <p class="text-sm font-medium text-teal-700 dark:text-teal-400 mt-0.5">Nama Universitas / Institusi</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Tahun Masuk – Tahun Lulus</p>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mt-2">IPK (opsional), predikat, atau organisasi relevan.</p>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        <h2 class="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">Sertifikasi & Bahasa</h2>
+        <div class="print-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm space-y-3 text-sm">
+          <div class="flex justify-between gap-2">
+            <div>
+              <p class="font-semibold text-slate-900 dark:text-white">Nama Sertifikasi / Pelatihan</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Lembaga Penerbit</p>
+            </div>
+            <span class="text-xs font-semibold text-teal-700 dark:text-teal-400">Tahun</span>
+          </div>
+          <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex justify-between">
+            <span>Bahasa Indonesia</span>
+            <span class="text-slate-500 dark:text-slate-400">Bahasa Utama</span>
+          </div>
+          <div class="flex justify-between">
+            <span>Bahasa Inggris</span>
+            <span class="text-slate-500 dark:text-slate-400">Profesional / Menengah</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Keahlian -->
+    <section id="keahlian" class="scroll-mt-20 space-y-4">
+      <h2 class="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">Keahlian</h2>
+      <div class="print-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm flex flex-wrap gap-2">
+        <span class="px-3 py-1.5 rounded-full text-sm font-medium bg-teal-50 dark:bg-teal-950/60 text-teal-800 dark:text-teal-300 border border-teal-200 dark:border-teal-800">Keahlian Utama 1</span>
+        <span class="px-3 py-1.5 rounded-full text-sm font-medium bg-teal-50 dark:bg-teal-950/60 text-teal-800 dark:text-teal-300 border border-teal-200 dark:border-teal-800">Keahlian Utama 2</span>
+        <span class="px-3 py-1.5 rounded-full text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Manajemen Proyek</span>
+        <span class="px-3 py-1.5 rounded-full text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Analisis Data</span>
+        <span class="px-3 py-1.5 rounded-full text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Komunikasi & Presentasi</span>
+      </div>
+    </section>
+
+    <!-- Proyek -->
+    <section id="proyek" class="scroll-mt-20 space-y-4">
+      <h2 class="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">Proyek Pilihan</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <article class="print-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm">
+          <p class="text-xs font-semibold text-teal-700 dark:text-teal-400">Kategori • Tahun</p>
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white mt-1">Nama Proyek 1</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mt-2">Ringkasan singkat masalah yang diselesaikan, peran Anda, dan hasil akhirnya.</p>
+        </article>
+        <article class="print-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm">
+          <p class="text-xs font-semibold text-teal-700 dark:text-teal-400">Kategori • Tahun</p>
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white mt-1">Nama Proyek 2</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mt-2">Ringkasan tujuan proyek, metode yang digunakan, serta dampak terukur.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Kontak -->
+    <section id="kontak" class="scroll-mt-20 print-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm text-center">
+      <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Mari Terhubung</h2>
+      <p class="text-sm text-slate-600 dark:text-slate-300 mt-2">Tertarik berdiskusi tentang peluang kerja atau kolaborasi?</p>
+      <div class="mt-5 flex flex-wrap justify-center gap-3">
+        <a href="mailto:email@domainanda.com" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-teal-700 hover:bg-teal-800 text-white">Kirim Email</a>
+        <a href="https://linkedin.com/in/usernameanda" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl text-sm font-semibold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">LinkedIn</a>
+        <a href="https://github.com/Alfanauladi" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl text-sm font-semibold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">GitHub</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-slate-200 dark:border-slate-800 py-6 text-center text-xs text-slate-500 dark:text-slate-400">
+    &copy; 2026 Nama Lengkap Anda. Dibuat dengan GitHub Pages.
+  </footer>
+
+  <script>
+    const btn = document.getElementById('themeBtn');
+    btn.addEventListener('click', () => {
+      const dark = document.documentElement.classList.toggle('dark');
+      btn.textContent = dark ? 'Terang' : 'Gelap';
+    });
+  </script>
+</body>
+</html>
