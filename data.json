@@ -1,0 +1,40 @@
+{
+  "profile": {
+    "name": "Nama Lengkap Anda",
+    "role": "Jabatan / Spesialisasi Profesional",
+    "location": "Kota, Provinsi, Indonesia",
+    "email": "email@domainanda.com",
+    "phone": "+62 8XX-XXXX-XXXX",
+    "availability": "Terbuka untuk Peluang Baru",
+    "linkedin": "",
+    "github": "https://github.com/Alfanauladi",
+    "website": "",
+    "summary": "Ringkasan singkat mengenai latar belakang profesional, bidang keahlian utama, dan pencapaian paling relevan Anda.",
+    "photo": ""
+  },
+  "experience": [
+    {
+      "role": "Jabatan Saat Ini",
+      "company": "Nama Perusahaan",
+      "period": "Tahun – Sekarang",
+      "description": "Tuliskan tanggung jawab inti dan pencapaian utama Anda."
+    }
+  ],
+  "education": [
+    {
+      "degree": "Jenjang & Program Studi",
+      "institution": "Nama Universitas / Institusi",
+      "period": "Tahun Masuk – Tahun Lulus",
+      "note": "IPK atau prestasi relevan (opsional)."
+    }
+  ],
+  "skills": ["Keahlian 1", "Keahlian 2", "Komunikasi", "Manajemen Proyek"],
+  "projects": [
+    {
+      "title": "Nama Proyek Pilihan",
+      "period": "Tahun",
+      "description": "Ringkasan tujuan proyek, peran Anda, dan hasil akhirnya.",
+      "url": ""
+    }
+  ]
+}
