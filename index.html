@@ -3,10 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nama Lengkap Anda — Resume Profesional</title>
+  <title>Resume Profesional</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
@@ -24,10 +22,9 @@
 </head>
 <body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 antialiased">
 
-  <!-- Navigasi -->
-  <header class="no-print sticky top-0 z-40 border-b border-slate-200 dark:border-slate-800 bg-white/85 dark:bg-slate-950/85 backdrop-blur">
+  <header class="no-print sticky top-0 z-30 border-b border-slate-200 dark:border-slate-800 bg-white/85 dark:bg-slate-950/85 backdrop-blur">
     <div class="max-w-4xl mx-auto px-5 h-16 flex items-center justify-between gap-4">
-      <a href="#profil" class="font-bold text-slate-900 dark:text-white tracking-tight truncate">Nama Lengkap Anda</a>
+      <a href="#profil" id="navName" class="font-bold text-slate-900 dark:text-white truncate">Resume</a>
       <nav class="hidden sm:flex items-center gap-5 text-sm font-medium text-slate-600 dark:text-slate-300">
         <a href="#pengalaman" class="hover:text-teal-700 dark:hover:text-teal-400">Pengalaman</a>
         <a href="#pendidikan" class="hover:text-teal-700 dark:hover:text-teal-400">Pendidikan</a>
@@ -37,167 +34,165 @@
       </nav>
       <div class="flex items-center gap-2 shrink-0">
         <button type="button" onclick="window.print()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-teal-700 hover:bg-teal-800 text-white cursor-pointer">Simpan PDF</button>
-        <button type="button" id="themeBtn" class="px-2.5 py-1.5 rounded-lg text-xs font-medium border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">Gelap</button>
+        <button type="button" id="themeBtn" class="px-2.5 py-1.5 rounded-lg text-xs font-medium border border-slate-300 dark:border-slate-700 cursor-pointer">Gelap</button>
       </div>
     </div>
   </header>
 
-  <main class="max-w-4xl mx-auto px-5 py-10 space-y-12">
-
-    <!-- Profil / Hero -->
+  <main class="max-w-4xl mx-auto px-5 py-10 space-y-12" id="content">
     <section id="profil" class="print-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-10 shadow-sm">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-teal-50 dark:bg-teal-950/60 text-teal-800 dark:text-teal-300 border border-teal-200 dark:border-teal-800 mb-4">
-        <span class="w-2 h-2 rounded-full bg-teal-600"></span>
-        Terbuka untuk Peluang Baru
-      </div>
-      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">Nama Lengkap Anda</h1>
-      <p class="mt-1.5 text-lg font-medium text-teal-700 dark:text-teal-400">Jabatan / Spesialisasi Profesional</p>
-
-      <div class="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-600 dark:text-slate-300">
-        <span>Kota, Provinsi, Indonesia</span>
-        <a href="mailto:email@domainanda.com" class="hover:text-teal-700 dark:hover:text-teal-400">email@domainanda.com</a>
-        <span>+62 8XX-XXXX-XXXX</span>
-      </div>
-
-      <p class="mt-5 text-slate-600 dark:text-slate-300 leading-relaxed">
-        Ringkasan singkat mengenai latar belakang profesional, bidang keahlian utama, dan pencapaian paling relevan Anda dalam 2–3 kalimat yang jelas dan padat.
-      </p>
-
-      <div class="mt-7 pt-6 border-t border-slate-100 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-4">
-          <div class="text-2xl font-extrabold text-slate-900 dark:text-white">X+ Tahun</div>
-          <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Pengalaman Kerja</div>
+      <div class="flex flex-col sm:flex-row gap-6 items-start">
+        <div id="avatarWrap" class="w-28 h-28 rounded-2xl bg-teal-50 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800 flex items-center justify-center overflow-hidden shrink-0">
+          <span id="avatarInitials" class="text-3xl font-extrabold text-teal-700 dark:text-teal-300">R</span>
         </div>
-        <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-4">
-          <div class="text-2xl font-extrabold text-slate-900 dark:text-white">X+ Proyek</div>
-          <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Proyek Selesai</div>
-        </div>
-        <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-4">
-          <div class="text-2xl font-extrabold text-slate-900 dark:text-white">X Sertifikasi</div>
-          <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Lisensi & Pelatihan</div>
+        <div class="flex-1 min-w-0">
+          <div id="availBadge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-teal-50 dark:bg-teal-950/60 text-teal-800 dark:text-teal-300 border border-teal-200 dark:border-teal-800 mb-3">
+            <span class="w-2 h-2 rounded-full bg-teal-600"></span>
+            <span id="availability"></span>
+          </div>
+          <h1 id="name" class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">Memuat...</h1>
+          <p id="role" class="mt-1 text-lg font-medium text-teal-700 dark:text-teal-400"></p>
+          <div class="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-sm text-slate-600 dark:text-slate-300">
+            <span id="location"></span>
+            <a id="emailLink" href="#" class="hover:text-teal-700 dark:hover:text-teal-400"></a>
+            <span id="phone"></span>
+          </div>
+          <p id="summary" class="mt-4 text-slate-600 dark:text-slate-300 leading-relaxed whitespace-pre-line"></p>
         </div>
       </div>
     </section>
 
-    <!-- Pengalaman Kerja -->
     <section id="pengalaman" class="scroll-mt-20 space-y-4">
-      <h2 class="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">Pengalaman Kerja</h2>
-
-      <article class="print-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div>
-            <h3 class="text-lg font-bold text-slate-900 dark:text-white">Jabatan Terakhir / Saat Ini</h3>
-            <p class="text-sm font-medium text-teal-700 dark:text-teal-400">Nama Perusahaan • Kota, Indonesia</p>
-          </div>
-          <span class="self-start text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Bulan Tahun – Sekarang</span>
-        </div>
-        <ul class="mt-4 list-disc pl-5 space-y-1.5 text-sm text-slate-600 dark:text-slate-300">
-          <li>Tuliskan pencapaian utama Anda beserta hasil terukur.</li>
-          <li>Jelaskan tanggung jawab inti atau koordinasi tim yang Anda lakukan.</li>
-        </ul>
-      </article>
-
-      <article class="print-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div>
-            <h3 class="text-lg font-bold text-slate-900 dark:text-white">Jabatan Sebelumnya</h3>
-            <p class="text-sm font-medium text-teal-700 dark:text-teal-400">Nama Perusahaan Sebelumnya • Kota, Indonesia</p>
-          </div>
-          <span class="self-start text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Bulan Tahun – Bulan Tahun</span>
-        </div>
-        <ul class="mt-4 list-disc pl-5 space-y-1.5 text-sm text-slate-600 dark:text-slate-300">
-          <li>Rangkum kontribusi penting atau solusi yang berhasil Anda bangun.</li>
-          <li>Sebutkan alat, metode, atau skala pekerjaan yang relevan.</li>
-        </ul>
-      </article>
+      <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Pengalaman Kerja</h2>
+      <div id="expList" class="space-y-4"></div>
     </section>
 
-    <!-- Pendidikan & Sertifikasi -->
-    <section id="pendidikan" class="scroll-mt-20 grid grid-cols-1 md:grid-cols-2 gap-6">
-      <div class="space-y-4">
-        <h2 class="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">Pendidikan</h2>
-        <div class="print-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm">
-          <h3 class="font-bold text-slate-900 dark:text-white">Jenjang & Program Studi</h3>
-          <p class="text-sm font-medium text-teal-700 dark:text-teal-400 mt-0.5">Nama Universitas / Institusi</p>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Tahun Masuk – Tahun Lulus</p>
-          <p class="text-sm text-slate-600 dark:text-slate-300 mt-2">IPK (opsional), predikat, atau organisasi relevan.</p>
-        </div>
-      </div>
-
-      <div class="space-y-4">
-        <h2 class="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">Sertifikasi & Bahasa</h2>
-        <div class="print-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm space-y-3 text-sm">
-          <div class="flex justify-between gap-2">
-            <div>
-              <p class="font-semibold text-slate-900 dark:text-white">Nama Sertifikasi / Pelatihan</p>
-              <p class="text-xs text-slate-500 dark:text-slate-400">Lembaga Penerbit</p>
-            </div>
-            <span class="text-xs font-semibold text-teal-700 dark:text-teal-400">Tahun</span>
-          </div>
-          <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex justify-between">
-            <span>Bahasa Indonesia</span>
-            <span class="text-slate-500 dark:text-slate-400">Bahasa Utama</span>
-          </div>
-          <div class="flex justify-between">
-            <span>Bahasa Inggris</span>
-            <span class="text-slate-500 dark:text-slate-400">Profesional / Menengah</span>
-          </div>
-        </div>
-      </div>
+    <section id="pendidikan" class="scroll-mt-20 space-y-4">
+      <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Pendidikan</h2>
+      <div id="eduList" class="space-y-4"></div>
     </section>
 
-    <!-- Keahlian -->
     <section id="keahlian" class="scroll-mt-20 space-y-4">
-      <h2 class="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">Keahlian</h2>
-      <div class="print-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm flex flex-wrap gap-2">
-        <span class="px-3 py-1.5 rounded-full text-sm font-medium bg-teal-50 dark:bg-teal-950/60 text-teal-800 dark:text-teal-300 border border-teal-200 dark:border-teal-800">Keahlian Utama 1</span>
-        <span class="px-3 py-1.5 rounded-full text-sm font-medium bg-teal-50 dark:bg-teal-950/60 text-teal-800 dark:text-teal-300 border border-teal-200 dark:border-teal-800">Keahlian Utama 2</span>
-        <span class="px-3 py-1.5 rounded-full text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Manajemen Proyek</span>
-        <span class="px-3 py-1.5 rounded-full text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Analisis Data</span>
-        <span class="px-3 py-1.5 rounded-full text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Komunikasi & Presentasi</span>
-      </div>
+      <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Keahlian</h2>
+      <div id="skillList" class="print-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm flex flex-wrap gap-2"></div>
     </section>
 
-    <!-- Proyek -->
     <section id="proyek" class="scroll-mt-20 space-y-4">
-      <h2 class="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">Proyek Pilihan</h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-        <article class="print-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm">
-          <p class="text-xs font-semibold text-teal-700 dark:text-teal-400">Kategori • Tahun</p>
-          <h3 class="text-lg font-bold text-slate-900 dark:text-white mt-1">Nama Proyek 1</h3>
-          <p class="text-sm text-slate-600 dark:text-slate-300 mt-2">Ringkasan singkat masalah yang diselesaikan, peran Anda, dan hasil akhirnya.</p>
-        </article>
-        <article class="print-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm">
-          <p class="text-xs font-semibold text-teal-700 dark:text-teal-400">Kategori • Tahun</p>
-          <h3 class="text-lg font-bold text-slate-900 dark:text-white mt-1">Nama Proyek 2</h3>
-          <p class="text-sm text-slate-600 dark:text-slate-300 mt-2">Ringkasan tujuan proyek, metode yang digunakan, serta dampak terukur.</p>
-        </article>
-      </div>
+      <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Proyek Pilihan</h2>
+      <div id="projList" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
     </section>
 
-    <!-- Kontak -->
     <section id="kontak" class="scroll-mt-20 print-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm text-center">
       <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Mari Terhubung</h2>
-      <p class="text-sm text-slate-600 dark:text-slate-300 mt-2">Tertarik berdiskusi tentang peluang kerja atau kolaborasi?</p>
-      <div class="mt-5 flex flex-wrap justify-center gap-3">
-        <a href="mailto:email@domainanda.com" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-teal-700 hover:bg-teal-800 text-white">Kirim Email</a>
-        <a href="https://linkedin.com/in/usernameanda" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl text-sm font-semibold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">LinkedIn</a>
-        <a href="https://github.com/Alfanauladi" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl text-sm font-semibold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">GitHub</a>
-      </div>
+      <div id="socialLinks" class="mt-5 flex flex-wrap justify-center gap-3"></div>
     </section>
-
   </main>
 
   <footer class="border-t border-slate-200 dark:border-slate-800 py-6 text-center text-xs text-slate-500 dark:text-slate-400">
-    &copy; 2026 Nama Lengkap Anda. Dibuat dengan GitHub Pages.
+    &copy; <span id="year"></span> <span id="footerName"></span>
   </footer>
 
   <script>
-    const btn = document.getElementById('themeBtn');
-    btn.addEventListener('click', () => {
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    const safeUrl = u => {
+      if (!u) return '';
+      const t = u.trim();
+      return /^https?:\/\//i.test(t) ? t : (/^[a-z0-9.-]+\.[a-z]{2,}/i.test(t) ? 'https://' + t : '');
+    };
+
+    document.getElementById('themeBtn').addEventListener('click', (e) => {
       const dark = document.documentElement.classList.toggle('dark');
-      btn.textContent = dark ? 'Terang' : 'Gelap';
+      e.target.textContent = dark ? 'Terang' : 'Gelap';
     });
+
+    async function loadResume() {
+      try {
+        const res = await fetch('./data.json?t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) throw new Error('data.json belum tersedia');
+        const data = await res.json();
+        const p = data.profile || {};
+
+        document.title = `${p.name || 'Resume'} — ${p.role || 'Profil Profesional'}`;
+        document.getElementById('navName').textContent = p.name || 'Resume';
+        document.getElementById('footerName').textContent = p.name || '';
+        document.getElementById('year').textContent = new Date().getFullYear();
+        document.getElementById('name').textContent = p.name || '';
+        document.getElementById('role').textContent = p.role || '';
+        document.getElementById('location').textContent = p.location || '';
+        document.getElementById('phone').textContent = p.phone || '';
+        document.getElementById('summary').textContent = p.summary || '';
+
+        const emailEl = document.getElementById('emailLink');
+        emailEl.textContent = p.email || '';
+        emailEl.href = p.email ? 'mailto:' + p.email : '#kontak';
+
+        const availBadge = document.getElementById('availBadge');
+        if (p.availability) {
+          document.getElementById('availability').textContent = p.availability;
+          availBadge.classList.remove('hidden');
+        } else {
+          availBadge.classList.add('hidden');
+        }
+
+        const wrap = document.getElementById('avatarWrap');
+        if (p.photo) {
+          wrap.innerHTML = `<img src="${esc(p.photo)}" alt="${esc(p.name)}" class="w-full h-full object-cover" />`;
+        } else {
+          const init = (p.name || 'R').trim().split(/\s+/).slice(0,2).map(w => w[0].toUpperCase()).join('');
+          wrap.innerHTML = `<span class="text-3xl font-extrabold text-teal-700 dark:text-teal-300">${esc(init)}</span>`;
+        }
+
+        document.getElementById('expList').innerHTML = (data.experience || []).map(x => `
+          <article class="print-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white">${esc(x.role)}</h3>
+                <p class="text-sm font-medium text-teal-700 dark:text-teal-400">${esc(x.company)}</p>
+              </div>
+              <span class="self-start text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${esc(x.period)}</span>
+            </div>
+            <p class="mt-3 text-sm text-slate-600 dark:text-slate-300 whitespace-pre-line leading-relaxed">${esc(x.description)}</p>
+          </article>
+        `).join('') || '<p class="text-sm text-slate-500">Belum ada data pengalaman.</p>';
+
+        document.getElementById('eduList').innerHTML = (data.education || []).map(x => `
+          <div class="print-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h3 class="font-bold text-slate-900 dark:text-white">${esc(x.degree)}</h3>
+                <p class="text-sm font-medium text-teal-700 dark:text-teal-400">${esc(x.institution)}</p>
+              </div>
+              <span class="self-start text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${esc(x.period)}</span>
+            </div>
+            ${x.note ? `<p class="mt-2 text-sm text-slate-600 dark:text-slate-300">${esc(x.note)}</p>` : ''}
+          </div>
+        `).join('') || '<p class="text-sm text-slate-500">Belum ada data pendidikan.</p>';
+
+        document.getElementById('skillList').innerHTML = (data.skills || []).filter(Boolean).map(s => `
+          <span class="px-3 py-1.5 rounded-full text-sm font-medium bg-teal-50 dark:bg-teal-950/60 text-teal-800 dark:text-teal-300 border border-teal-200 dark:border-teal-800">${esc(s)}</span>
+        `).join('') || '<p class="text-sm text-slate-500">Belum ada keahlian.</p>';
+
+        document.getElementById('projList').innerHTML = (data.projects || []).map(pr => `
+          <article class="print-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm">
+            <p class="text-xs font-semibold text-teal-700 dark:text-teal-400">${esc(pr.period)}</p>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mt-1">${esc(pr.title)}</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 whitespace-pre-line">${esc(pr.description)}</p>
+            ${safeUrl(pr.url) ? `<a href="${esc(safeUrl(pr.url))}" target="_blank" rel="noopener noreferrer" class="no-print inline-block mt-3 text-sm font-semibold text-teal-700 dark:text-teal-400 hover:underline">Lihat Proyek &rarr;</a>` : ''}
+          </article>
+        `).join('') || '<p class="text-sm text-slate-500">Belum ada proyek.</p>';
+
+        const links = [];
+        if (p.email) links.push(`<a href="mailto:${esc(p.email)}" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-teal-700 hover:bg-teal-800 text-white">Kirim Email</a>`);
+        if (safeUrl(p.linkedin)) links.push(`<a href="${esc(safeUrl(p.linkedin))}" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl text-sm font-semibold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">LinkedIn</a>`);
+        if (safeUrl(p.github)) links.push(`<a href="${esc(safeUrl(p.github))}" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl text-sm font-semibold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">GitHub</a>`);
+        if (safeUrl(p.website)) links.push(`<a href="${esc(safeUrl(p.website))}" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl text-sm font-semibold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">Website</a>`);
+        document.getElementById('socialLinks').innerHTML = links.join('');
+      } catch (err) {
+        document.getElementById('name').textContent = 'Data belum dipublikasikan';
+        document.getElementById('summary').textContent = 'Silakan unggah atau publikasikan file data.json melalui halaman admin.';
+      }
+    }
+    loadResume();
   </script>
 </body>
 </html>
